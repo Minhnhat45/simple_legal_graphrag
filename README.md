@@ -27,6 +27,13 @@ alongside the Git checkout. The datasets and run artifacts are Git-ignored.
 The November 21 experiments compare graph expansion with hybrid search on
 [400 held-out natural questions](reports/natural_graph_20261121.md) and
 [107 held-out cross-document citation tasks](reports/reference_follow_20261121.md).
+The experiments also compare Gemma 4 and GPT-6-Luna on the same article pairs.
+[Matched model comparison](reports/relation_model_comparison_20261121.md)
+
+The Vietnamese guide gives commands for replaying each phase. The research
+timeline records changes in methodology and the experiments that motivated them.
+[Thesis and reproduction guide](docs/THESIS_AND_EXPERIMENT_GUIDE_VNE.md) ·
+[Research timeline](docs/RESEARCH_EXPERIMENT_JOURNEY.md)
 
 ## Provision graph and retrieval
 

@@ -75,16 +75,20 @@ Keep orchestration in a small new `relation_builder.py`. Extend `extraction.py` 
 
 ## Check the result
 
-Use the existing test suite and lint command; **do not create new test files**. Then run a disposable local ingestion and relation build with `data/sample_legal_documents.csv`:
+Use the existing test suite and lint command without adding new test files.
+To replay the historical smoke test, extract the original fixture from Git and
+use disposable local Neo4j and Qdrant instances.
 
 ```bash
 PYTHONPATH=src python -m unittest discover -s tests -v
 ruff check src tests
-legal-graphrag ingest data/sample_legal_documents.csv --recreate
-legal-graphrag build-relations data/sample_legal_documents.csv
+sample_dir=$(mktemp -d)
+git show 97bfdd7:data/sample_legal_documents.csv > "$sample_dir/sample_legal_documents.csv"
+legal-graphrag ingest "$sample_dir/sample_legal_documents.csv"
+legal-graphrag build-relations "$sample_dir/sample_legal_documents.csv"
 legal-graphrag ask "Văn bản nào bãi bỏ Quyết định 01/2026/QĐ-UBND?"
 ```
 
-Use `--recreate` **only** against disposable local Neo4j/Qdrant data. Manually confirm `sample-003` has a supported repeal relation to `sample-001`, the reference to `29/2013/QH13` stays unresolved if that law is absent, and a repeated build does not increase the edge count.
+Manually confirm `sample-003` has a supported repeal relation to `sample-001`, the reference to `29/2013/QH13` stays unresolved if that law is absent, and a repeated build does not increase the edge count.
 
 For a larger manually reviewed sample, compare TF-IDF only, dense only, their union, +entities, and +explicit references. Record candidate Recall@5/10/20, relation precision/recall/F1 by kind, whether each evidence quote truly supports the edge, Ollama call count, runtime, and answer quality against the existing retrieval baseline. Update `README.md` with the command, graph schema, and observed results. Keep generated scores and manual review notes out of the committed source tree unless they are needed as a documented research artifact.
